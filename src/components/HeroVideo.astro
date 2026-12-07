@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../assets/site/hero-1.jpg';
+import { t, path, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; videoId: string }
+const { lang, videoId } = Astro.props;
+const el = lang === 'el';
+
+const params = new URLSearchParams({
+  autoplay: '1', mute: '1', loop: '1', playlist: videoId,
+  controls: '0', playsinline: '1', rel: '0', disablekb: '1',
+});
+const src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+---
+<section data-hero class="hero-video relative h-[85vh] min-h-[520px] overflow-hidden bg-brand-900">
+  <!-- Shown while the video loads, or if it can't play -->
+  <Image src={poster} alt="" widths={[640, 1280, 1920]} sizes="100vw" loading="eager"
+    class="absolute inset-0 h-full w-full object-cover" />
+
+  <iframe src={src} title="" tabindex="-1" aria-hidden="true"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></iframe>
+
+  <div class="absolute inset-0 bg-gradient-to-r from-brand-900/80 to-brand-900/20"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 h-full flex flex-col justify-center text-white">
+    <h1 class="max-w-3xl text-4xl md:text-6xl font-bold leading-tight">
+      {el ? 'Σχεδιασμός & Κατασκευή Ενεργειακών Έργων' : 'Design & Construction of Energy Projects'}
+    </h1>
+    <p class="mt-5 max-w-xl text-lg text-white/85">
+      {el ? 'Υποσταθμοί, γραμμές μεταφοράς και ΑΠΕ.' : 'Substations, transmission lines and renewables.'}
+    </p>
+    <a href={path(lang, '/projects/')} class="mt-8 inline-block w-fit rounded bg-accent px-6 py-3 font-semibold text-brand-900 hover:brightness-110">
+      {t(lang, 'cta.more')}
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Make the 16:9 video always cover the whole section, like a background */
+  .hero-video { container-type: size; }
+  .hero-video iframe {
+    width: max(100cqw, 177.78cqh);
+    height: max(56.25cqw, 100cqh);
+    border: 0;
+  }
+</style>

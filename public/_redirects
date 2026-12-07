@@ -1,0 +1,7 @@
+# Old edil.gr URLs → new pages (301 = permanent)
+/about/                                   /company/                              301
+/fysiko-aerio/                            /services/fysiko-aerio/                301
+/tilepikoinonies/                         /services/tilepikoinonies/             301
+/dimosia-kai-idiotika-erga/               /services/dimosia-kai-idiotika-erga/   301
+/diaxeirisi-aporimaton-nees-texnologies/  /services/diaxeirisi-aporrimaton/      301
+/get-quote/                               /contact/                              301

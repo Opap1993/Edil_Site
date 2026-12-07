@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { path, type Lang } from '../i18n/ui';
+import { services } from '../data/site';
+
+interface Props { lang: Lang; entry: CollectionEntry<'projects'> }
+const { lang, entry } = Astro.props;
+const slug = entry.id.split('/').pop();
+const { title, summary, cover, coverAlt, location, year, category } = entry.data;
+const categoryName = services.find((s) => s.slug === category)?.title[lang];
+---
+<a href={path(lang, `/projects/${slug}/`)} data-category={category}
+  class="project-card group block overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 hover:shadow-lg transition">
+  <div class="relative aspect-[4/3] bg-brand-500 overflow-hidden">
+    {cover && (
+      <Image src={cover} alt={coverAlt ?? ''} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, 100vw"
+        class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+    )}
+    {categoryName && (
+      <span class="absolute left-4 top-4 rounded bg-brand-900/80 px-2.5 py-1 text-xs font-semibold text-white">{categoryName}</span>
+    )}
+  </div>
+  <div class="p-6">
+    <p class="text-sm text-slate-500">{[location, year].filter(Boolean).join(' · ')}</p>
+    <h3 class="mt-2 text-lg font-semibold text-brand-900 group-hover:text-brand-500">{title}</h3>
+    <p class="mt-2 text-slate-600 line-clamp-3">{summary}</p>
+  </div>
+</a>

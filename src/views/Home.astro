@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import Stats from '../components/Stats.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { services } from '../data/site';
+import { getNews } from '../lib/news';
+import { t, path, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const latest = (await getNews(lang)).slice(0, 3);
+const el = lang === 'el';
+---
+<Base lang={lang}>
+  <!-- Video files go in public/videos/. Remove video/poster to use the photo slider. -->
+  <HeroSlider lang={lang} video="/videos/hero.mp4" poster="/videos/hero-poster.jpg" />
+
+  <!-- Intro -->
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-5 grid gap-10 lg:grid-cols-2 items-center">
+      <div>
+        <p class="text-accent font-semibold uppercase tracking-wider text-sm">{t(lang, 'home.intro.title')}</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold text-brand-900">
+          {el ? 'Αξιόπιστος συνεργάτης σε τεχνικά έργα από το 1985' : 'A reliable partner for technical projects since 1985'}
+        </h2>
+      </div>
+      <div class="text-lg text-slate-600 space-y-4">
+        <p>{el
+          ? 'Ο όμιλος EDIL HELLAS, με έδρα τη Θεσσαλονίκη και γραφεία σε Αθήνα και Λάρισα, δραστηριοποιείται σε φυσικό αέριο, τηλεπικοινωνίες, δημόσια και ιδιωτικά έργα και διαχείριση αποβλήτων. Με περίπου 210 εργαζόμενους εξυπηρετεί μεγάλες ιδιωτικές εταιρείες, επιχειρήσεις τεχνολογίας, επιχειρήσεις κοινής ωφέλειας και φορείς της τοπικής αυτοδιοίκησης.'
+          : 'Headquartered in Thessaloniki with offices in Athens and Larissa, the EDIL HELLAS group works in natural gas, telecommunications, public and private construction, and waste management. With about 210 employees, it serves large private companies, technology businesses, utilities and local authorities.'}</p>
+        <a href={path(lang, '/company/')} class="inline-block font-semibold text-brand-500 hover:underline">{t(lang, 'cta.more')} →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="bg-slate-50 py-20">
+    <div class="mx-auto max-w-7xl px-5">
+      <h2 class="text-3xl font-bold text-brand-900 mb-10">{t(lang, 'home.services.title')}</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => (
+          <a href={path(lang, `/services/${s.slug}/`)} class="group rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200 hover:-translate-y-1 hover:shadow-lg transition">
+            <span class="text-4xl" aria-hidden="true">{s.icon}</span>
+            <h3 class="mt-5 text-xl font-semibold text-brand-900 group-hover:text-brand-500">{s.title[lang]}</h3>
+            <p class="mt-2 text-slate-600">{s.summary[lang]}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex items-end justify-between mb-10">
+        <h2 class="text-3xl font-bold text-brand-900">{t(lang, 'home.news.title')}</h2>
+        <a href={path(lang, '/news/')} class="font-semibold text-brand-500 hover:underline">{t(lang, 'home.news.all')} →</a>
+      </div>
+      {latest.length === 0
+        ? <p class="text-slate-500">{t(lang, 'news.empty')}</p>
+        : <div class="grid gap-6 md:grid-cols-3">{latest.map((e) => <NewsCard lang={lang} entry={e} />)}</div>}
+    </div>
+  </section>
+
+  <Stats lang={lang} />
+
+  <!-- Call to action -->
+  <section class="py-20 text-center">
+    <h2 class="text-3xl font-bold text-brand-900">{el ? 'Έχετε ένα έργο;' : 'Have a project in mind?'}</h2>
+    <a href={path(lang, '/contact/')} class="mt-8 inline-block rounded bg-brand-500 px-8 py-3 font-semibold text-white hover:bg-brand-700">
+      {t(lang, 'cta.contact')}
+    </a>
+  </section>
+</Base>

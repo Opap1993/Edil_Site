@@ -1,0 +1,18 @@
+---
+// Generic page for Company, Careers, Privacy, Cookies, etc.
+// Put the content between the tags in the route file.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; title: string; subtitle?: string }
+const { lang, title, subtitle } = Astro.props;
+---
+<Base lang={lang} title={title}>
+  <PageHeader title={title} subtitle={subtitle} />
+  <section class="py-16">
+    <div class="prose-article mx-auto max-w-3xl px-5 text-lg">
+      <slot />
+    </div>
+  </section>
+</Base>
