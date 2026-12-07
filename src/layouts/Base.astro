@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+const { lang, title, description } = Astro.props;
+const siteName = t(lang, 'site.name');
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ${t(lang, 'site.tagline')}`;
+const desc = description ?? t(lang, 'site.tagline');
+
+// hreflang alternates for SEO
+const pathNoLang = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+const site = Astro.site ?? Astro.url;
+const elUrl = new URL(pathNoLang, site).href;
+const enUrl = new URL(`/en${pathNoLang === '/' ? '/' : pathNoLang}`, site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="el" href={elUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={elUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header lang={lang} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
