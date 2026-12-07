@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { services } from '../data/site';
+import { t, path, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; entry: CollectionEntry<'projects'> }
+const { lang, entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, cover, coverAlt, location, year, client, category, gallery } = entry.data;
+const categoryName = services.find((s) => s.slug === category)?.title[lang];
+
+const facts = [
+  { label: t(lang, 'projects.category'), value: categoryName },
+  { label: t(lang, 'projects.location'), value: location },
+  { label: t(lang, 'projects.year'), value: year },
+  { label: t(lang, 'projects.client'), value: client },
+].filter((f) => f.value);
+---
+<Base lang={lang} title={title} description={summary}>
+  <!-- Photo banner -->
+  <section class="relative h-[60vh] min-h-[420px] bg-brand-900">
+    {cover && (
+      <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1280, 1920]} sizes="100vw" loading="eager"
+        class="absolute inset-0 h-full w-full object-cover" />
+    )}
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/40 to-brand-900/30"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-5 h-full flex flex-col justify-end pb-12 text-white">
+      <a href={path(lang, '/projects/')} class="text-sm font-semibold text-white/80 hover:text-white">{t(lang, 'projects.back')}</a>
+      <h1 class="mt-4 max-w-4xl text-3xl md:text-5xl font-bold leading-tight">{title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/85">{summary}</p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-5 grid gap-12 lg:grid-cols-[1fr_320px]">
+      <div class="prose-article text-lg"><Content /></div>
+      {facts.length > 0 && (
+        <aside class="rounded-xl bg-slate-50 p-6 h-fit">
+          <dl class="space-y-4">
+            {facts.map((f) => (
+              <div>
+                <dt class="text-sm text-slate-500">{f.label}</dt>
+                <dd class="font-semibold text-brand-900">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={path(lang, '/contact/')} class="mt-6 block rounded bg-brand-500 px-4 py-2.5 text-center font-semibold text-white hover:bg-brand-700">
+            {t(lang, 'cta.contact')}
+          </a>
+        </aside>
+      )}
+    </div>
+
+    {gallery.length > 0 && (
+      <div class="mx-auto max-w-7xl px-5 mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {gallery.map((img) => (
+          <a href={img.src} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg">
+            <Image src={img} alt={title} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, 50vw"
+              class="aspect-[4/3] w-full object-cover hover:scale-105 transition duration-500" />
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

@@ -5,7 +5,54 @@ import { company, services } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const year = new Date().getFullYear();
+const el = lang === 'el';
+const offices = [
+  {
+    id: 'thessaloniki',
+    name: { el: 'Θεσσαλονίκη', en: 'Thessaloniki' },
+    address: company.address,
+    phone: company.phone,
+    phoneHref: company.phoneHref,
+    email: company.email,
+  },
+  {
+    id: 'athens',
+    name: { el: 'Αθήνα', en: 'Athens' },
+    address: { el: 'Υδρας 7, ΤΚ 15344 - Γέρακας', en: 'Ydras 7, 15344 - Gerakas' },
+    phone: '2117774400',
+    phoneHref: 'tel:+302117774400',
+    email: 'info@edil.gr',
+  },
+  {
+    id: 'larissa',
+    name: { el: 'Λάρισα', en: 'Larissa' },
+    address: { el: 'Θεόφραστου 91 - Νέα Πολιτεία, ΤΚ 41335, Λάρισα', en: 'Theofrastou 91 - Nea Politeia, 41335 - Larissa' },
+    phone: '2410 620401',
+    phoneHref: 'tel:+302410620401',
+    email: 'info@edil.gr',
+  },
+];
 ---
+<div class="bg-white py-6">
+  <div class="mx-auto flex max-w-7xl flex-row flex-wrap items-center justify-center gap-4 px-5">
+     <a href="https://www.edil.gr/%ce%b4%ce%b7%ce%bc%ce%b9%ce%bf%cf%85%cf%81%ce%b3%ce%af%ce%b1-%ce%bd%ce%ad%cf%89%ce%bd-%ce%b8%ce%ad%cf%83%ce%b5%cf%89%ce%bd-%ce%b5%cf%81%ce%b3%ce%b1%cf%83%ce%af%ce%b1%cf%82-%ce%bd%ce%b8%ce%b5-%ce%b3/" target="_blank" rel="noopener">
+      <img src="../src/assets/espa/espa1.jpg" alt="ΕΣΠΑ 2021-2027" class="h-16 w-auto" />
+    </a>
+    <a href="https://www.edil.gr/bigoptibase-2/" target="_blank" rel="noopener">
+      <img src="../src/assets/espa/espa2.png" alt="ΕΠΑνΕΚ 2014-2020" class="h-16 w-auto" />
+    </a>
+     <a href="https://www.edil.gr/wp-content/uploads/2023/12/ALMA_WEB31.pdf" target="_blank" rel="noopener">
+      <img src="../src/assets/espa/espa3.jpg" alt="ΕΠΑνΕΚ 2014-2020" class="h-16 w-auto" />
+    </a>
+    <a href="https://www.edil.gr/wp-content/uploads/2023/02/poster-epidotisi.pdf" target="_blank" rel="noopener">
+      <img src="../src/assets/espa/espa4.jpg" alt="ΕΠΑνΕΚ 2014-2020" class="h-16 w-auto" />
+    </a>
+     <a href="https://www.edil.gr/wp-content/uploads/2023/06/ele2.pdf" target="_blank" rel="noopener">
+      <img src="../src/assets/espa/espa5.jpg" alt="ΕΠΑνΕΚ 2014-2020" class="h-16 w-auto" />
+    </a>
+  </div>
+</div>
+
 <footer class="bg-gradient-to-b from-brand-700 to-brand-900 text-white/80">
   <div class="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
     <div>
@@ -28,12 +75,31 @@ const year = new Date().getFullYear();
         <li><a class="hover:text-white" href={path(lang, '/contact/')}>{t(lang, 'nav.contact')}</a></li>
       </ul>
     </div>
-    <div class="text-sm space-y-1.5">
-      <p class="text-white font-semibold mb-3">{t(lang, 'contact.title')}</p>
-      <p>{company.address[lang]}</p>
-      <p><a class="hover:text-white" href={company.phoneHref}>{company.phone}</a></p>
-      <p><a class="hover:text-white" href={`mailto:${company.email}`}>{company.email}</a></p>
-    </div>
+    <div class="text-sm">
+  <p class="text-white font-semibold mb-3">{t(lang, 'contact.title')}</p>
+  <div class="space-y-2">
+    {offices.map((o) => (
+      <details name="offices" class="office group" open={o.id === 'thessaloniki'}>
+        <summary class="flex cursor-pointer list-none items-center gap-3 py-2 text-base text-white [&::-webkit-details-marker]:hidden">
+          <span class="flex h-7 w-7 items-center justify-center bg-white/10 text-white">
+            <span class="icon-plus">+</span>
+            <span class="icon-minus">−</span>
+          </span>
+          <span>{o.name[lang]}</span>
+        </summary>
+
+        <div class="space-y-2 pb-3 pl-10">
+          <p class="font-semibold text-white">{o.address[lang]}</p>
+          <p>
+            {el ? 'ΤΗΛ' : 'TEL'}:
+            <a class="hover:text-white" href={o.phoneHref}>{o.phone}</a>
+          </p>
+          <p><a class="hover:text-white" href={`mailto:${o.email}`}>{o.email}</a></p>
+        </div>
+      </details>
+    ))}
+  </div>
+</div>
   </div>
   <div class="border-t border-white/10">
     <div class="mx-auto max-w-7xl px-5 py-5 flex flex-col md:flex-row gap-2 justify-between text-xs">
@@ -45,3 +111,9 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<style>
+  .office .icon-minus { display: none; }
+  .office[open] .icon-plus { display: none; }
+  .office[open] .icon-minus { display: inline; }
+  .office[open] > summary { color: #f91414; }
+</style>

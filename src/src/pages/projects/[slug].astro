@@ -1,0 +1,10 @@
+---
+import ProjectDetail from '../../views/ProjectDetail.astro';
+import { getProjects } from '../../lib/news';
+
+export async function getStaticPaths() {
+  const projects = await getProjects('el');
+  return projects.map((entry) => ({ params: { slug: entry.id.split('/').pop() }, props: { entry } }));
+}
+---
+<ProjectDetail lang="el" entry={Astro.props.entry} />

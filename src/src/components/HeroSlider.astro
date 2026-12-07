@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { heroSlides } from '../data/site';
+import { t, path, type Lang } from '../i18n/ui';
+
+// video:  path to a video file in public/, e.g. "/videos/hero.mp4"
+// poster: image shown until the video plays, e.g. "/videos/hero-poster.jpg"
+// Without `video`, each slide shows its own photo from src/data/site.ts.
+interface Props { lang: Lang; video?: string; poster?: string }
+const { lang, video, poster } = Astro.props;
+---
+<section data-hero class="relative h-[85vh] min-h-[520px] overflow-hidden bg-brand-900">
+
+  {video && (
+    <>
+      <!-- Background video: plays behind the rotating slide texts -->
+      <video autoplay muted loop playsinline preload="auto" poster={poster}
+        aria-hidden="true" class="absolute inset-0 h-full w-full object-cover">
+        <source src={video} type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-900/80 to-brand-900/20"></div>
+    </>
+  )}
+
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+      {heroSlides.map((s, i) => (
+        <div class="swiper-slide relative">
+          {!video && (
+            <>
+              <Image src={s.image} alt="" widths={[640, 1280, 1920]} sizes="100vw"
+                loading={i === 0 ? 'eager' : 'lazy'} class="absolute inset-0 h-full w-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-r from-brand-900/80 to-brand-900/20"></div>
+            </>
+          )}
+          <div class="relative z-10 mx-auto max-w-7xl px-5 h-full flex flex-col justify-center text-white">
+            <h1 class="max-w-3xl text-4xl md:text-6xl font-bold leading-tight">{s.title[lang]}</h1>
+            <p class="mt-5 max-w-xl text-lg text-white/85">{s.text[lang]}</p>
+            <a href={path(lang, s.link)} class="mt-8 inline-block w-fit rounded bg-accent px-6 py-3 font-semibold text-brand-900 hover:brightness-110">
+              {t(lang, 'cta.more')}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Autoplay, Pagination, EffectFade } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/pagination';
+  import 'swiper/css/effect-fade';
+
+  new Swiper('.hero-swiper', {
+    modules: [Autoplay, Pagination, EffectFade],
+    effect: 'fade',
+    fadeEffect: { crossFade: true }, // old text fades out as the new one fades in
+    loop: true,
+    autoplay: { delay: 6000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true },
+  });
+</script>
+
+<style is:global>
+  /* The slider covers the section (set here so Swiper's own CSS doesn't override it) */
+  .hero-swiper { position: absolute; inset: 0; height: 100%; }
+  .hero-swiper .swiper-pagination-bullet { background: #fff; opacity: .5; width: 10px; height: 10px; }
+  .hero-swiper .swiper-pagination-bullet-active { opacity: 1; background: var(--color-accent); }
+</style>

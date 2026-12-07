@@ -1,0 +1,100 @@
+---
+import { t, path, type Lang } from '../i18n/ui';
+import { company, services } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const el = lang === 'el';
+const offices = [
+  {
+    id: 'thessaloniki',
+    name: { el: 'Θεσσαλονίκη', en: 'Thessaloniki' },
+    address: company.address,
+    phone: company.phone,
+    phoneHref: company.phoneHref,
+    email: company.email,
+  },
+  {
+    id: 'athens',
+    name: { el: 'Αθήνα', en: 'Athens' },
+    address: { el: 'Υδρας 7, ΤΚ 15344 - Γέρακας', en: 'Ydras 7, 15344 - Gerakas' },
+    phone: '2117774400',
+    phoneHref: 'tel:+302117774400',
+    email: 'info@edil.gr',
+  },
+  {
+    id: 'larissa',
+    name: { el: 'Λάρισα', en: 'Larissa' },
+    address: { el: 'Θεόφραστου 91 - Νέα Πολιτεία, ΤΚ 41335, Λάρισα', en: 'Theofrastou 91 - Nea Politeia, 41335 - Larissa' },
+    phone: '2410 620401',
+    phoneHref: 'tel:+302410620401',
+    email: 'info@edil.gr',
+  },
+];
+---
+
+<footer class="bg-gradient-to-b from-brand-700 to-brand-900 text-white/80">
+  <div class="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
+    <div>
+      <p class="text-white text-lg font-semibold mb-3">{t(lang, 'site.name')}</p>
+      <p class="text-sm">{t(lang, 'site.tagline')}</p>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">{t(lang, 'nav.services')}</p>
+      <ul class="space-y-1.5 text-sm">
+        {services.map((s) => <li><a class="hover:text-white" href={path(lang, `/services/${s.slug}/`)}>{s.title[lang]}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">{t(lang, 'site.name')}</p>
+      <ul class="space-y-1.5 text-sm">
+        <li><a class="hover:text-white" href={path(lang, '/company/')}>{t(lang, 'nav.company')}</a></li>
+        <li><a class="hover:text-white" href={path(lang, '/projects/')}>{t(lang, 'nav.projects')}</a></li>
+        <li><a class="hover:text-white" href={path(lang, '/news/')}>{t(lang, 'nav.news')}</a></li>
+        <li><a class="hover:text-white" href={path(lang, '/careers/')}>{t(lang, 'nav.careers')}</a></li>
+        <li><a class="hover:text-white" href={path(lang, '/contact/')}>{t(lang, 'nav.contact')}</a></li>
+      </ul>
+    </div>
+    <div class="text-sm">
+  <p class="text-white font-semibold mb-3">{t(lang, 'contact.title')}</p>
+  <div class="space-y-2">
+    {offices.map((o) => (
+      <details name="offices" class="office group">
+        <summary class="flex cursor-pointer list-none items-center gap-3 py-2 text-base text-white [&::-webkit-details-marker]:hidden">
+          <span class="flex h-7 w-7 items-center justify-center bg-white/10 text-white">
+            <span class="icon-plus">+</span>
+            <span class="icon-minus">−</span>
+          </span>
+          <span>{o.name[lang]}</span>
+        </summary>
+
+        <div class="space-y-2 pb-3 pl-10">
+          <p class="font-semibold text-white">{o.address[lang]}</p>
+          <p>
+            {el ? 'ΤΗΛ' : 'TEL'}:
+            <a class="hover:text-white" href={o.phoneHref}>{o.phone}</a>
+          </p>
+          <p><a class="hover:text-white" href={`mailto:${o.email}`}>{o.email}</a></p>
+        </div>
+      </details>
+    ))}
+  </div>
+</div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-5 py-5 flex flex-col md:flex-row gap-2 justify-between text-xs">
+      <p>© {year} {company.legalName} · {company.vat} · {company.gemi} · {t(lang, 'footer.rights')}</p>
+      <p class="flex gap-4">
+        <a class="hover:text-white" href={path(lang, '/privacy/')}>{t(lang, 'footer.privacy')}</a>
+        <a class="hover:text-white" href={path(lang, '/cookies/')}>{t(lang, 'footer.cookies')}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<style>
+  .office .icon-minus { display: none; }
+  .office[open] .icon-plus { display: none; }
+  .office[open] .icon-minus { display: inline; }
+  .office[open] > summary { color: #f91414; }
+</style>

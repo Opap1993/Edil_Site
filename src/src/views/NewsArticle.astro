@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, path, formatDate, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; entry: CollectionEntry<'news'> }
+const { lang, entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, excerpt, cover, coverAlt } = entry.data;
+---
+<Base lang={lang} title={title} description={excerpt}>
+  <article class="pt-32 pb-20">
+    <div class="mx-auto max-w-3xl px-5">
+      <a href={path(lang, '/news/')} class="text-sm font-semibold text-brand-500 hover:underline">{t(lang, 'news.back')}</a>
+      <p class="mt-6 text-slate-500">{formatDate(lang, date)}</p>
+      <h1 class="mt-2 text-3xl md:text-5xl font-bold text-brand-900 leading-tight">{title}</h1>
+      {cover && (
+        <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(min-width: 768px) 768px, 100vw"
+          class="mt-8 w-full rounded-xl" loading="eager" />
+      )}
+      <div class="prose-article mt-10 text-lg">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
