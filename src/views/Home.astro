@@ -4,6 +4,14 @@ import HeroSlider from '../components/HeroSlider.astro';
 import Stats from '../components/Stats.astro';
 import NewsCard from '../components/NewsCard.astro';
 import { services } from '../data/site';
+import { Image } from 'astro:assets';
+import espa1 from '../assets/espa/espa1.jpg';
+import espa2 from '../assets/espa/espa2.png';
+import espa3 from '../assets/espa/espa3.jpg';
+import espa4 from '../assets/espa/espa4.jpg';
+import espa5 from '../assets/espa/espa5.jpg';
+import ClientsMarquee from '../components/ClientsMarquee.astro';
+
 import { getNews } from '../lib/news';
 import { t, path, type Lang } from '../i18n/ui';
 
@@ -27,8 +35,8 @@ const el = lang === 'el';
       </div>
       <div class="text-lg text-slate-600 space-y-4">
         <p>{el
-          ? 'Ο όμιλος EDIL HELLAS, με έδρα τη Θεσσαλονίκη και γραφεία σε Αθήνα και Λάρισα, δραστηριοποιείται σε φυσικό αέριο, τηλεπικοινωνίες, δημόσια και ιδιωτικά έργα και διαχείριση αποβλήτων. Με περίπου 210 εργαζόμενους εξυπηρετεί μεγάλες ιδιωτικές εταιρείες, επιχειρήσεις τεχνολογίας, επιχειρήσεις κοινής ωφέλειας και φορείς της τοπικής αυτοδιοίκησης.'
-          : 'Headquartered in Thessaloniki with offices in Athens and Larissa, the EDIL HELLAS group works in natural gas, telecommunications, public and private construction, and waste management. With about 210 employees, it serves large private companies, technology businesses, utilities and local authorities.'}</p>
+          ? 'Ο όμιλος EDIL HELLAS, με έδρα τη Θεσσαλονίκη και γραφεία σε Αθήνα και Λάρισα, δραστηριοποιείται σε τηλεπικοινωνίες, δίκτυα οπτικών ινών, φυσικό αέριο, κέντρα δεδομένων, ανακαινίσεις κτιρίων και υπηρεσίες συντήρησης. Με περίπου 210 εργαζόμενους εξυπηρετεί μεγάλες ιδιωτικές εταιρείες, επιχειρήσεις τεχνολογίας, επιχειρήσεις κοινής ωφέλειας και φορείς της τοπικής αυτοδιοίκησης.'
+          : 'Headquartered in Thessaloniki with offices in Athens and Larissa, the EDIL HELLAS group works in telecommunications, fiber optic networks, natural gas, data centers, building renovation and maintenance services. With about 210 employees, it serves large private companies, technology businesses, utilities and local authorities.'}</p>
         <a href={path(lang, '/company/')} class="inline-block font-semibold text-brand-500 hover:underline">{t(lang, 'cta.more')} →</a>
       </div>
     </div>
@@ -38,7 +46,7 @@ const el = lang === 'el';
   <section class="bg-slate-50 py-20">
     <div class="mx-auto max-w-7xl px-5">
       <h2 class="text-3xl font-bold text-brand-900 mb-10">{t(lang, 'home.services.title')}</h2>
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((s) => (
           <a href={path(lang, `/services/${s.slug}/`)} class="group rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200 hover:-translate-y-1 hover:shadow-lg transition">
             <span class="text-4xl" aria-hidden="true">{s.icon}</span>
@@ -66,24 +74,34 @@ const el = lang === 'el';
   <div class="bg-white py-6">
   <div class="mx-auto flex max-w-7xl flex-row flex-wrap items-center justify-center gap-4 px-5">
      <a href="https://www.edil.gr/%ce%b4%ce%b7%ce%bc%ce%b9%ce%bf%cf%85%cf%81%ce%b3%ce%af%ce%b1-%ce%bd%ce%ad%cf%89%ce%bd-%ce%b8%ce%ad%cf%83%ce%b5%cf%89%ce%bd-%ce%b5%cf%81%ce%b3%ce%b1%cf%83%ce%af%ce%b1%cf%82-%ce%bd%ce%b8%ce%b5-%ce%b3/" target="_blank" rel="noopener">
-      <img src="../src/assets/espa/espa1.jpg" alt="ΕΣΠΑ 2021-2027" class="h-12 w-55" />
+      <Image src={espa1} alt="ΕΣΠΑ 2021-2027" class="h-12 w-55" />
     </a>
     <a href="https://www.edil.gr/bigoptibase-2/" target="_blank" rel="noopener">
-      <img src="../src/assets/espa/espa2.png" alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
+      <Image src={espa2} alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
     </a>
      <a href="https://www.edil.gr/wp-content/uploads/2023/12/ALMA_WEB31.pdf" target="_blank" rel="noopener">
-      <img src="../src/assets/espa/espa3.jpg" alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
+      <Image src={espa3} alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
     </a>
     <a href="https://www.edil.gr/wp-content/uploads/2023/02/poster-epidotisi.pdf" target="_blank" rel="noopener">
-      <img src="../src/assets/espa/espa4.jpg" alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
+      <Image src={espa4} alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
     </a>
      <a href="https://www.edil.gr/wp-content/uploads/2023/06/ele2.pdf" target="_blank" rel="noopener">
-      <img src="../src/assets/espa/espa5.jpg" alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
+      <Image src={espa5} alt="ΕΠΑνΕΚ 2014-2020" class="h-10 w-55" />
     </a>
   </div>
 </div>
 
   <Stats lang={lang} />
+
+  <!-- Clients -->
+<section class="py-16">
+  <div class="mx-auto max-w-7xl px-5">
+    <h2 class="mb-6 text-center text-3xl font-bold text-brand-900">
+      {el ? 'Μας εμπιστεύονται' : 'Trusted by'}
+    </h2>
+  </div>
+  <ClientsMarquee />
+</section>
 
   <!-- Call to action -->
   <section class="py-20 text-center">

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import defaultHeader from '../assets/headers/services.png';
 import { services } from '../data/site';
 import { t, path, type Lang } from '../i18n/ui';
 
@@ -9,7 +10,7 @@ const { lang, slug } = Astro.props;
 const s = services.find((x) => x.slug === slug)!;
 ---
 <Base lang={lang} title={s.title[lang]} description={s.summary[lang]}>
-  <PageHeader title={s.title[lang]} subtitle={s.summary[lang]} />
+  <PageHeader title={s.title[lang]} subtitle={s.summary[lang]} image={s.image ?? defaultHeader} />
   <section class="py-16">
     <div class="mx-auto max-w-7xl px-5 grid gap-12 lg:grid-cols-[1fr_300px]">
       <div class="prose-article text-lg" set:html={s.body[lang]} />

@@ -47,10 +47,14 @@ const newsSchema = (lang: 'el' | 'en') => {
 // Project categories — keep these values in sync with the service slugs
 // in src/data/site.ts so the projects page can filter by service.
 const projectCategories = [
-  { label: 'Φυσικό Αέριο / Natural Gas', value: 'fysiko-aerio' },
-  { label: 'Τηλεπικοινωνίες / Telecommunications', value: 'tilepikoinonies' },
-  { label: 'Δημόσια & Ιδιωτικά Έργα / Public & Private Projects', value: 'dimosia-kai-idiotika-erga' },
-  { label: 'Διαχείριση Απορριμμάτων / Waste Management', value: 'diaxeirisi-aporrimaton' },
+  { label: 'Δίκτυα Οπτικών Ινών / Fiber Optic Networks', value: 'fiber-optic-networks' },
+  { label: 'Σταθμοί Κινητής / Mobile Sites', value: 'mobile-sites' },
+  { label: 'Κέντρα Δεδομένων / Data Centers', value: 'data-centers' },
+  { label: 'Ανακαινίσεις Κτιρίων / Building Renovation', value: 'building-renovation' },
+  { label: 'Δίκτυα Φυσικού Αερίου / Natural Gas Networks', value: 'natural-gas-networks' },
+  { label: 'Σταθμοί Συμπίεσης / Compressor Stations', value: 'compressor-stations' },
+  { label: 'Ειδικές Υπηρεσίες / Special Services', value: 'special-services' },
+  { label: 'Υπηρεσίες Συντήρησης / Maintenance Services', value: 'maintenance-services' },
 ];
 
 const projectSchema = (lang: 'el' | 'en') => {
@@ -66,7 +70,7 @@ const projectSchema = (lang: 'el' | 'en') => {
     category: fields.select({
       label: el ? 'Κατηγορία' : 'Category',
       options: projectCategories,
-      defaultValue: 'dimosia-kai-idiotika-erga',
+      defaultValue: 'building-renovation',
     }),
     location: fields.text({ label: el ? 'Τοποθεσία' : 'Location' }),
     year: fields.text({ label: el ? 'Έτος' : 'Year' }),

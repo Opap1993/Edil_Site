@@ -1,0 +1,80 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const el = lang === 'el';
+---
+
+<div class="mt-10 text-center">
+  <form
+    id="cv-form"
+    action="https://formsubmit.co/g.vasilis@nyx-production.gr"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <input type="hidden" name="_cc" value="i.papadopoulos@nyx-production.gr" />
+    <input type="hidden" name="_subject" value="Νέο βιογραφικό για EDIL HELLAS" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_next" id="cv-next" value="" />
+    <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+    <input id="cv-file" type="file" name="attachment" accept=".pdf,.doc,.docx" class="sr-only" required />
+
+    <label
+      for="cv-file"
+      class="inline-flex cursor-pointer items-center gap-3 rounded-lg bg-accent px-8 py-4 text-lg font-semibold text-white shadow-md transition hover:bg-brand-900 hover:shadow-lg"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
+      </svg>
+      {el ? 'Στείλε το CV σου' : 'Send your CV'}
+    </label>
+  </form>
+
+  <p class="mt-3 text-sm text-slate-500">
+    {el ? 'Αρχεία PDF ή Word, έως 10 MB' : 'PDF or Word files, up to 10 MB'}
+  </p>
+
+  <p
+    id="cv-msg"
+    class="mt-4 hidden font-semibold"
+    data-too-big={el ? 'Το αρχείο είναι πολύ μεγάλο (μέγιστο 10 MB).' : 'The file is too big (max 10 MB).'}
+    data-sending={el ? 'Αποστολή...' : 'Sending...'}
+    data-sent={el ? 'Ευχαριστούμε! Το βιογραφικό σας εστάλη.' : 'Thank you! Your CV was sent.'}
+  ></p>
+</div>
+
+<script>
+  const form = document.getElementById('cv-form') as HTMLFormElement | null;
+  const file = document.getElementById('cv-file') as HTMLInputElement | null;
+  const next = document.getElementById('cv-next') as HTMLInputElement | null;
+  const msg = document.getElementById('cv-msg') as HTMLElement | null;
+
+  function show(text: string, color: string) {
+    if (!msg) return;
+    msg.textContent = text;
+    msg.className = `mt-4 font-semibold ${color}`;
+  }
+
+  // where to come back after sending
+  if (next) next.value = `${location.origin}${location.pathname}?sent=1`;
+
+  // success message after returning
+  if (new URLSearchParams(location.search).get('sent') === '1' && msg) {
+    show(msg.dataset.sent ?? '', 'text-green-600');
+  }
+
+  // send automatically when a file is chosen
+  file?.addEventListener('change', () => {
+    const f = file.files?.[0];
+    if (!f || !msg) return;
+    if (f.size > 10 * 1024 * 1024) {
+      show(msg.dataset.tooBig ?? '', 'text-red-600');
+      file.value = '';
+      return;
+    }
+    show(msg.dataset.sending ?? '', 'text-slate-600');
+    form?.submit();
+  });
+</script>

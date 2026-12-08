@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/ui';
 import hero1 from '../assets/site/hero-1.jpg';
 import hero2 from '../assets/site/hero-2.jpg';
@@ -48,276 +49,374 @@ export const heroSlides = [
   {
     image: hero1,
     title: { el: 'Τεχνικά έργα και υπηρεσίες από το 1985', en: 'Technical projects and services since 1985' },
-    text: { el: 'Φυσικό αέριο, τηλεπικοινωνίες, κατασκευές και διαχείριση αποβλήτων σε όλη την Ελλάδα.', en: 'Natural gas, telecommunications, construction and waste management across Greece.' },
+    text: { el: 'Τηλεπικοινωνίες, φυσικό αέριο, κέντρα δεδομένων και κτιριακά έργα σε όλη την Ελλάδα.', en: 'Telecommunications, natural gas, data centers and building works across Greece.' },
     link: '/company/',
   },
   {
     image: hero2,
-    title: { el: 'Δίκτυα Φυσικού Αερίου', en: 'Natural Gas Networks' },
-    text: { el: 'Μελέτη, κατασκευή και συντήρηση δικτύων χαμηλής και μέσης πίεσης.', en: 'Design, construction and maintenance of low- and medium-pressure networks.' },
-    link: '/services/fysiko-aerio/',
+    title: { el: 'Δίκτυα Οπτικών Ινών & Κινητής', en: 'Fiber & Mobile Networks' },
+    text: { el: 'Κατασκευή δικτύων οπτικών ινών και σταθμών βάσης κινητής τηλεφωνίας.', en: 'Building fiber optic networks and mobile base stations.' },
+    link: '/services/fiber-optic-networks/',
   },
   {
     image: hero3,
-    title: { el: 'Τηλεπικοινωνίες', en: 'Telecommunications' },
-    text: { el: 'Κατασκευή και συντήρηση σταθμών βάσης κινητής τηλεφωνίας από το 1993.', en: 'Building and maintaining mobile base stations since 1993.' },
-    link: '/services/tilepikoinonies/',
+    title: { el: 'Δίκτυα Φυσικού Αερίου', en: 'Natural Gas Networks' },
+    text: { el: 'Δίκτυα, σταθμοί συμπίεσης και ειδικές υπηρεσίες για το φυσικό αέριο.', en: 'Networks, compressor stations and special services for natural gas.' },
+    link: '/services/natural-gas-networks/',
   },
   {
     image: hero1,
-    title: { el: 'Δημόσια & Ιδιωτικά Έργα', en: 'Public & Private Projects' },
-    text: { el: 'Έργα υποδομής, κτίρια, ανακαινίσεις και αποκαταστάσεις διατηρητέων.', en: 'Infrastructure, buildings, renovations and restoration of listed buildings.' },
-    link: '/services/dimosia-kai-idiotika-erga/',
+    title: { el: 'Συντήρηση με 24ωρη Ετοιμότητα', en: 'Maintenance with 24-hour Standby' },
+    text: { el: 'Προληπτική και διορθωτική συντήρηση σταθμών βάσης, δικτύων και εγκαταστάσεων.', en: 'Preventive and corrective maintenance of base stations, networks and installations.' },
+    link: '/services/maintenance-services/',
   },
 ];
 
 // ---- Services (one page each at /services/<slug>/) -----------------------
 // `body` is HTML: use <p>, <h2>, <h3>, <ul><li>, <strong>.
+// Optional `image` (import it at the top) shows as the service page header.
 export const services: {
   slug: string;
   icon: string;
+  image?: ImageMetadata;
   title: Record<Lang, string>;
   summary: Record<Lang, string>;
   body: Record<Lang, string>;
 }[] = [
   {
-    slug: 'fysiko-aerio',
-    icon: '🔥',
-    title: { el: 'Φυσικό Αέριο', en: 'Natural Gas' },
+    slug: 'fiber-optic-networks',
+    icon: '🔆',
+    title: { el: 'Δίκτυα Οπτικών Ινών', en: 'Fiber Optic Networks' },
     summary: {
-      el: 'Μελέτη, κατασκευή, συντήρηση δικτύων και ενεργειακή διαχείριση για οικιακούς και βιομηχανικούς πελάτες.',
-      en: 'Design, construction and maintenance of gas networks, and energy management for residential and industrial clients.',
+      el: 'Μελέτη, αδειοδότηση, κατασκευή και σύνδεση δικτύων οπτικών ινών, από τον κορμό έως τον τελικό χρήστη.',
+      en: 'Design, permitting, construction and connection of fiber optic networks, from backbone to end user.',
     },
     body: {
       el: `
-<p>Η EDIL HELLAS ήταν από τις πρώτες εταιρείες στην Ελλάδα που υιοθέτησαν την τεχνολογία του φυσικού αερίου. Παρέχει υπηρεσίες μελέτης, κατασκευής, συντήρησης εξοπλισμού και ενεργειακής διαχείρισης σε οικιακούς και βιομηχανικούς πελάτες, με περισσότερους από 80 μηχανικούς, τεχνικούς και εξειδικευμένους εργάτες και ιδιόκτητο εξοπλισμό.</p>
+<p>Η EDIL HELLAS κατασκευάζει δίκτυα οπτικών ινών για παρόχους τηλεπικοινωνιών, δημόσιους φορείς και ιδιωτικές επιχειρήσεις, αξιοποιώντας την πολυετή εμπειρία της στις σταθερές και κινητές τηλεπικοινωνίες.</p>
 <h2>Υπηρεσίες</h2>
 <ul>
-  <li>Κατασκευή δικτύων χαμηλής (4 bar) και μέσης πίεσης (19 bar)</li>
-  <li>Κατασκευή παροχετευτικών αγωγών και ανυψωτικών στηλών</li>
-  <li>Υπηρεσία ετοιμότητας για επεμβάσεις έκτακτης ανάγκης και συντήρηση δικτύων</li>
-  <li>Επιθεώρηση δικτύων (patrolling) και ανίχνευση διαρροών</li>
-  <li>Hot-tapping, smart pigging, συστήματα SCADA και καθοδική προστασία</li>
-  <li>Υπόγειες διατρήσεις (tunneling) και αξιολόγηση κατάστασης δικτύων</li>
-  <li>Σταθμοί CNG για αστική και βιομηχανική χρήση</li>
-</ul>
-<h2>Ενδεικτικά έργα</h2>
-<ul>
-  <li><strong>ΤΙΤΑΝ Α.Ε.</strong> — Κατασκευή του εσωτερικού δικτύου φυσικού αερίου στο εργοστάσιο της Ευκαρπίας Θεσσαλονίκης.</li>
-  <li><strong>ΕΠΑ Θεσσαλονίκης – ΕΠΑ Θεσσαλίας</strong> — Επεκτάσεις δικτύου πολυαιθυλενίου χαμηλής πίεσης, παροχετευτικοί αγωγοί, ανυψωτικές στήλες και σημεία παροχής, υπηρεσία έκτακτης ανάγκης και συντήρηση χαλύβδινου δικτύου, καθώς και καταμέτρηση μετρητών βιομηχανικών και οικιακών καταναλωτών. Περιοχές: Θεσσαλονίκη, Τρίκαλα, Καρδίτσα.</li>
-  <li><strong>Έλεγχοι διαρροών</strong> — Προγραμματισμένη ανίχνευση διαρροών σε δίκτυα χαμηλής και μέσης πίεσης από το 2008, σε Θεσσαλονίκη, Λάρισα, Βόλο, Καρδίτσα και Τρίκαλα.</li>
-  <li><strong>ΕΥΑΘ Α.Ε.</strong> — Έλεγχος και συντήρηση καυστήρων και λεβήτων στα κτίρια της εταιρείας.</li>
-  <li><strong>Δήμοι και ΝΠΔΔ</strong> — Συντηρήσεις, κατασκευές δικτύων και επεμβάσεις σε δήμους της Θεσσαλονίκης και της Θεσσαλίας.</li>
+  <li>Μελέτη όδευσης και αδειοδοτήσεις</li>
+  <li>Χωματουργικές εργασίες, εκσκαφές και μικροχαντάκια (microtrenching)</li>
+  <li>Τοποθέτηση σωληνώσεων, φρεατίων και καμπινών</li>
+  <li>Εγκατάσταση καλωδίων με έλξη ή εμφύσηση</li>
+  <li>Συγκολλήσεις (splicing) και τερματισμοί</li>
+  <li>Μετρήσεις OTDR και πιστοποίηση δικτύου</li>
+  <li>Συνδέσεις FTTH / FTTB σε κτίρια και τελικούς χρήστες</li>
+  <li>Τεκμηρίωση και αποτύπωση δικτύου (as-built)</li>
 </ul>`,
       en: `
-<p>EDIL HELLAS was one of the first companies in Greece to adopt natural gas technology. It provides design, construction, equipment maintenance and energy management services to residential and industrial clients, with more than 80 engineers, technicians and skilled workers and its own equipment.</p>
+<p>EDIL HELLAS builds fiber optic networks for telecom operators, public bodies and private companies, drawing on its long experience in fixed and mobile telecommunications.</p>
 <h2>Services</h2>
 <ul>
-  <li>Construction of low-pressure (4 bar) and medium-pressure (19 bar) networks</li>
-  <li>Service lines and risers</li>
-  <li>Standby service for emergency interventions and network maintenance</li>
-  <li>Network patrolling and leak detection</li>
-  <li>Hot-tapping, smart pigging, SCADA systems and cathodic protection</li>
-  <li>Tunneling and network condition assessment</li>
-  <li>CNG stations for civil and industrial use</li>
-</ul>
-<h2>Selected projects</h2>
-<ul>
-  <li><strong>TITAN S.A.</strong> — Internal natural gas network at the Evkarpia plant, Thessaloniki.</li>
-  <li><strong>Thessaloniki and Thessaly Gas Supply Companies (EPA)</strong> — Polyethylene low-pressure network extensions, service lines, risers and supply points, emergency service and steel network maintenance, and meter reading for industrial and household customers. Areas: Thessaloniki, Trikala, Karditsa.</li>
-  <li><strong>Leak surveys</strong> — Scheduled leak detection on low- and medium-pressure networks since 2008 in Thessaloniki, Larissa, Volos, Karditsa and Trikala.</li>
-  <li><strong>EYATH S.A.</strong> — Inspection and maintenance of burners and boilers in the company's buildings.</li>
-  <li><strong>Municipalities and public bodies</strong> — Maintenance, network construction and interventions for municipalities in Thessaloniki and Thessaly.</li>
+  <li>Route design and permitting</li>
+  <li>Civil works, excavation and microtrenching</li>
+  <li>Installation of ducts, manholes and street cabinets</li>
+  <li>Cable installation by pulling or blowing</li>
+  <li>Splicing and terminations</li>
+  <li>OTDR testing and network certification</li>
+  <li>FTTH / FTTB connections to buildings and end users</li>
+  <li>Network documentation and as-built records</li>
 </ul>`,
     },
   },
   {
-    slug: 'tilepikoinonies',
+    slug: 'mobile-sites',
     icon: '📡',
-    title: { el: 'Τηλεπικοινωνίες', en: 'Telecommunications' },
+    title: { el: 'Κατασκευή Σταθμών Κινητής Τηλεφωνίας', en: 'Mobile Sites Construction' },
     summary: {
-      el: 'Ανάπτυξη δικτύων, αδειοδότηση, κατασκευή και συντήρηση σταθμών βάσης κινητής τηλεφωνίας σε όλη την Ελλάδα.',
-      en: 'Network roll-out, permitting, construction and maintenance of mobile base stations across Greece.',
+      el: 'Εξεύρεση θέσεων, αδειοδότηση, κατασκευή και θέση σε λειτουργία σταθμών βάσης σε όλη την Ελλάδα.',
+      en: 'Site acquisition, permitting, construction and commissioning of base stations across Greece.',
     },
     body: {
       el: `
-<p>Η EDIL HELLAS δραστηριοποιείται στις τηλεπικοινωνίες από το 1993, καλύπτοντας ανάπτυξη δικτύων, εξεύρεση και αδειοδότηση θέσεων, εγκατάσταση και θέση σε λειτουργία εξοπλισμού και συντήρηση σταθμών βάσης. Είναι πιστοποιημένη κατά ISO 9001:2015 για την κατασκευή, εγκατάσταση και συντήρηση σταθμών βάσης κινητής τηλεφωνίας και μπορεί να αναλάβει έργα σε όλη την Ελλάδα. Συνεργάζεται με τους παρόχους κινητής τηλεφωνίας από την αρχή της λειτουργίας τους.</p>
-<h2>Μελέτη και σχεδιασμός</h2>
+<p>Η EDIL HELLAS δραστηριοποιείται στις τηλεπικοινωνίες από το 1993 και συνεργάζεται με τους παρόχους κινητής τηλεφωνίας από την αρχή της λειτουργίας τους. Είναι πιστοποιημένη κατά ISO 9001:2015 για την κατασκευή, εγκατάσταση και συντήρηση σταθμών βάσης και αναλαμβάνει έργα σε όλη την Ελλάδα.</p>
+<h2>Μελέτη και αδειοδότηση</h2>
 <ul>
   <li>Εξεύρεση θέσεων σταθμών βάσης</li>
   <li>Τοπογραφικοί, στατικοί και αρχιτεκτονικοί έλεγχοι</li>
   <li>Μελέτες Περιβαλλοντικών Επιπτώσεων (ΜΠΕ)</li>
   <li>Αδειοδοτήσεις από ΥΠΑ, ΕΕΤΤ, ΕΕΑΕ, δασαρχεία, αρχαιολογικές και πολεοδομικές υπηρεσίες</li>
 </ul>
-<h2>Κατασκευή και συντήρηση</h2>
+<h2>Κατασκευή και εγκατάσταση</h2>
 <ul>
-  <li>Νέοι σταθμοί βάσης GSM, DCS, UMTS και LTE με κυματοδηγούς, κεραίες, μικροκυματικό εξοπλισμό και μετάδοση PDH/SDH</li>
-  <li>Θέση σε λειτουργία BTS και κεραιών σε αστικές και αγροτικές περιοχές</li>
-  <li>Εγκατάσταση, ενεργοποίηση και αναβάθμιση μικροκυματικών ζεύξεων και LMDS</li>
-  <li>Προκατασκευασμένα οικίσκοι και ιστοί με κλιματισμό, ανορθωτές, συσσωρευτές, ασφάλεια και πυρανίχνευση</li>
+  <li>Νέοι σταθμοί βάσης GSM, DCS, UMTS και LTE, σε αστικές και αγροτικές περιοχές</li>
+  <li>Κυματοδηγοί, κεραίες, μικροκυματικός εξοπλισμός και μετάδοση PDH/SDH</li>
+  <li>Εγκατάσταση, ενεργοποίηση και αναβάθμιση μικροκυματικών ζεύξεων</li>
+  <li>Προκατασκευασμένοι οικίσκοι και ιστοί με κλιματισμό, ανορθωτές, συσσωρευτές, ασφάλεια και πυρανίχνευση</li>
   <li>BTS swap, ενσωμάτωση, επαναδιαμόρφωση και εγκατάσταση αναμεταδοτών</li>
-  <li>Ηλεκτρολογικές εργασίες και τροφοδοσία σταθμών και κέντρων μεταγωγής (BSC, MSC, MGW, RNC)</li>
-  <li>Προληπτική και διορθωτική συντήρηση: Η/Μ συστήματα, ηλεκτροπαραγωγά ζεύγη, κλιματιστικά, υποσταθμοί Μ.Τ., γειώσεις και αντικεραυνική προστασία</li>
   <li>Μελέτη, κατασκευή και ενίσχυση μεταλλικών φορέων</li>
-</ul>
-<h2>Ενέργεια, μεταφορά και αποθήκευση</h2>
-<ul>
-  <li>Υβριδική μονάδα ενέργειας για συνεχή τροφοδοσία απομακρυσμένων θέσεων, με τεχνικούς σε 24ωρη ετοιμότητα</li>
   <li>Μεταφορά και εγκατάσταση οικίσκων και ιστών με γερανοφόρα οχήματα</li>
-  <li>Αποθήκευση και διαχείριση εξοπλισμού και μεταλλικών κατασκευών</li>
-  <li>Άδεια συλλογής, μεταφοράς και προσωρινής αποθήκευσης μεταχειρισμένων συσσωρευτών, λιπαντικών ελαίων και καλωδίων</li>
 </ul>
-<h2>Σταθερή τηλεφωνία</h2>
-<p>Προετοιμασία χώρων (ψευδοδάπεδα, ψύξη), τερματισμοί καλωδίων, εγκατάσταση και έλεγχος εξοπλισμού και προμήθεια προκατασκευασμένων οικίσκων. Ενδεικτικά έργα: επέκταση δικτύου ADSL για ΟΤΕ και TELLAS (υπεργολάβος Alcatel Hellas), αντικατάσταση εξοπλισμού σε Πελοπόννησο, Ήπειρο και Θράκη (υπεργολάβος Ericsson Hellas), καθώς και έργα για την ΕΕΤΤ και την ΤΡΑΜ Α.Ε.</p>
 <p>Για την εξυπηρέτηση της ελληνικής και της βαλκανικής αγοράς ιδρύθηκε η θυγατρική <strong>EDIL TELECOM Α.Ε.</strong></p>`,
       en: `
-<p>EDIL HELLAS has worked in telecommunications since 1993, covering network roll-out, site acquisition and permitting, equipment installation and commissioning, and base station maintenance. It is ISO 9001:2015 certified for the construction, installation and maintenance of mobile base stations and can deliver projects anywhere in Greece. It has worked with the mobile operators since they started operating.</p>
-<h2>Design and planning</h2>
+<p>EDIL HELLAS has worked in telecommunications since 1993 and has partnered with the mobile operators since they started operating. It is ISO 9001:2015 certified for the construction, installation and maintenance of base stations and delivers projects anywhere in Greece.</p>
+<h2>Planning and permitting</h2>
 <ul>
   <li>Base station site acquisition</li>
   <li>Topographic, structural and architectural surveys</li>
   <li>Environmental Impact Studies</li>
   <li>Permits from the Civil Aviation Authority, EETT, the Greek Atomic Energy Commission, and forestry, archaeological and planning authorities</li>
 </ul>
-<h2>Construction and maintenance</h2>
+<h2>Construction and installation</h2>
 <ul>
-  <li>New GSM, DCS, UMTS and LTE base stations, with waveguides, antennas, microwave equipment and PDH/SDH transmission</li>
-  <li>BTS and antenna commissioning in urban and rural areas</li>
-  <li>Installation, activation and upgrade of microwave links and LMDS</li>
+  <li>New GSM, DCS, UMTS and LTE base stations in urban and rural areas</li>
+  <li>Waveguides, antennas, microwave equipment and PDH/SDH transmission</li>
+  <li>Installation, activation and upgrade of microwave links</li>
   <li>Prefabricated shelters and masts with air conditioning, rectifiers, batteries, security and fire detection</li>
   <li>BTS swaps, integration, reconfiguration and repeater installation</li>
-  <li>Electrical work and power supply for sites and switching centres (BSC, MSC, MGW, RNC)</li>
-  <li>Preventive and corrective maintenance: electromechanical systems, generators, air conditioning, MV substations, earthing and lightning protection</li>
   <li>Design, construction and strengthening of steel structures</li>
-</ul>
-<h2>Energy, transport and storage</h2>
-<ul>
-  <li>Hybrid energy units for continuous power at remote sites, with technicians on 24-hour call</li>
   <li>Transport and installation of shelters and masts with crane vehicles</li>
-  <li>Storage and management of equipment and steel structures</li>
-  <li>Licensed collection, transport and temporary storage of used batteries, lubricating oils and cables</li>
 </ul>
-<h2>Fixed-line telephony</h2>
-<p>Site preparation (raised floors, cooling), cable termination, equipment installation and testing, and supply of prefabricated shelters. Selected projects: ADSL network extension for OTE and TELLAS (subcontractor to Alcatel Hellas), equipment replacement in the Peloponnese, Epirus and Thrace (subcontractor to Ericsson Hellas), and projects for EETT and TRAM S.A.</p>
 <p>The subsidiary <strong>EDIL TELECOM S.A.</strong> was founded to serve the Greek and Balkan markets.</p>`,
     },
   },
   {
-    slug: 'dimosia-kai-idiotika-erga',
-    icon: '🏗️',
-    title: { el: 'Δημόσια & Ιδιωτικά Έργα', en: 'Public & Private Projects' },
+    slug: 'data-centers',
+    icon: '🖥️',
+    title: { el: 'Κέντρα Δεδομένων', en: 'Data Centers' },
     summary: {
-      el: 'Μελέτη και κατασκευή δημόσιων έργων υποδομής και ιδιωτικών κτιρίων, ανακαινίσεις και αποκαταστάσεις.',
-      en: 'Design and construction of public infrastructure and private buildings, renovations and restorations.',
+      el: 'Προετοιμασία χώρων, ηλεκτρομηχανολογικές υποδομές και εγκατάσταση εξοπλισμού για κέντρα δεδομένων και κέντρα μεταγωγής.',
+      en: 'Site preparation, electromechanical infrastructure and equipment installation for data centers and switching centers.',
     },
     body: {
       el: `
-<p>Η EDIL HELLAS είναι εγγεγραμμένη στη Δ' τάξη του Μητρώου Εργοληπτικών Επιχειρήσεων (ΜΕΕΠ). Το τεχνικό και οικονομικό της μέγεθος της επιτρέπει να αναλαμβάνει έργα υποδομής στις κατηγορίες οδοποιίας, οικοδομικών, υδραυλικών, λιμενικών, ηλεκτρομηχανολογικών, βιομηχανικών και ενεργειακών έργων. Διαθέτει συνεχώς ανανεούμενο μηχανολογικό εξοπλισμό, πλήθος μεταφορικών μέσων και έμπειρο επιστημονικό και τεχνικό προσωπικό.</p>
+<p>Με εμπειρία στην προετοιμασία χώρων και την τροφοδοσία κέντρων μεταγωγής τηλεπικοινωνιών (BSC, MSC, MGW, RNC), η EDIL HELLAS υλοποιεί τις υποδομές που χρειάζεται ένα κέντρο δεδομένων για να λειτουργεί αξιόπιστα.</p>
 <h2>Υπηρεσίες</h2>
 <ul>
-  <li>Μελέτη και υλοποίηση δημόσιων και ιδιωτικών έργων</li>
-  <li>Κατασκευή και ανακαίνιση κτιρίων κάθε είδους</li>
-  <li>Μελέτες περιβαλλοντικών επιπτώσεων και μελέτες για πολεοδομικές άδειες</li>
-  <li>Ανέγερση κτιρίων με το σύστημα της αντιπαροχής σε όλη την Ελλάδα</li>
-  <li>Μελέτες κτιρίων ιδιαίτερης αρχιτεκτονικής ευαισθησίας</li>
-  <li>Ανάπλαση και αποκατάσταση διατηρητέων κτιρίων</li>
-</ul>
-<h2>Ιδιωτικά έργα</h2>
-<p>Εμπορικοί και βιομηχανικοί πελάτες και μεγάλος αριθμός ξενοδοχειακών μονάδων. Η αξιόπιστη κατασκευή, η τήρηση των συμβατικών όρων και η έγκαιρη παράδοση έχουν χαρίσει στην εταιρεία αναγνώριση σε όλη την Ελλάδα.</p>
-<h2>Δημόσια έργα</h2>
-<p>Πολυετής εμπειρία με μεγάλο αριθμό ολοκληρωμένων έργων και προσωπικό ικανό να παραδίδει έργα υψηλής ποιότητας στο συντομότερο δυνατό χρόνο.</p>
-<h2>Ενδεικτικά έργα</h2>
-<ul>
-  <li><strong>Δίκτυο ύδρευσης Σκάλας Ραχωνίου, Θάσος</strong> — Αντικατάσταση του παλαιού δικτύου του λιμανιού, επέκταση σε περιοχές με προβλήματα και νέοι, ακριβέστεροι μετρητές κατανάλωσης.</li>
-  <li><strong>Ακίνητο «Φοίνιξ», Πυλαία Θεσσαλονίκης</strong> — Εσωτερικές διαρρυθμίσεις, τροποποιήσεις όψεων και διαμόρφωση περιβάλλοντος χώρου για την ΟΤΕ Estate Α.Ε.</li>
+  <li>Προετοιμασία χώρων και κτιριακές εργασίες</li>
+  <li>Ψευδοδάπεδα και διαμόρφωση αιθουσών εξοπλισμού</li>
+  <li>Ηλεκτρικές εγκαταστάσεις, πίνακες, UPS και ηλεκτροπαραγωγά ζεύγη</li>
+  <li>Συστήματα ψύξης και κλιματισμού</li>
+  <li>Δομημένη καλωδίωση χαλκού και οπτικών ινών, τερματισμοί</li>
+  <li>Εγκατάσταση ικριωμάτων (racks) και εξοπλισμού</li>
+  <li>Πυρανίχνευση, πυρόσβεση, γειώσεις και συστήματα ασφαλείας</li>
+  <li>Έλεγχοι, θέση σε λειτουργία και συντήρηση</li>
 </ul>`,
       en: `
-<p>EDIL HELLAS is registered in Class 4 of the Greek Registry of Construction Companies (MEEP). Its technical and financial capacity allows it to undertake infrastructure projects in road, building, hydraulic, port, electromechanical, industrial and energy works. It has continuously renewed machinery, a large vehicle fleet and experienced scientific and technical staff.</p>
+<p>With experience in site preparation and power supply for telecom switching centers (BSC, MSC, MGW, RNC), EDIL HELLAS delivers the infrastructure a data center needs to run reliably.</p>
 <h2>Services</h2>
 <ul>
-  <li>Design and delivery of public and private projects</li>
-  <li>Construction and renovation of buildings of all types</li>
-  <li>Environmental impact studies and studies for planning permits</li>
-  <li>Residential construction under the land-for-apartments (antiparochi) scheme throughout Greece</li>
-  <li>Studies for buildings of special architectural significance</li>
-  <li>Redevelopment and restoration of listed buildings</li>
-</ul>
-<h2>Private projects</h2>
-<p>Commercial and industrial clients and a large number of hotels. Reliable construction, compliance with contract terms and on-time delivery have earned the company recognition across Greece.</p>
-<h2>Public projects</h2>
-<p>Decades of experience with a large number of completed projects, and staff able to deliver high-quality work in the shortest possible time.</p>
-<h2>Selected projects</h2>
-<ul>
-  <li><strong>Skala Rachoniou water supply network, Thasos</strong> — Replacement of the old harbour network, extension to areas with supply problems, and new, more accurate consumption meters.</li>
-  <li><strong>"Phoenix" property, Pylaia, Thessaloniki</strong> — Interior reconfiguration, facade alterations and landscaping for OTE Estate S.A.</li>
+  <li>Site preparation and building works</li>
+  <li>Raised floors and equipment room fit-out</li>
+  <li>Electrical installations, switchboards, UPS and generators</li>
+  <li>Cooling and air conditioning systems</li>
+  <li>Structured copper and fiber cabling, terminations</li>
+  <li>Rack and equipment installation</li>
+  <li>Fire detection and suppression, earthing and security systems</li>
+  <li>Testing, commissioning and maintenance</li>
 </ul>`,
     },
   },
   {
-    slug: 'diaxeirisi-aporrimaton',
-    icon: '♻️',
-    title: { el: 'Διαχείριση Απορριμμάτων – Νέες Τεχνολογίες', en: 'Waste Management – New Technologies' },
+    slug: 'building-renovation',
+    icon: '🏗️',
+    title: { el: 'Ανακαινίσεις Κτιρίων', en: 'Building Renovation' },
     summary: {
-      el: 'Αδειοδοτημένη συλλογή, μεταφορά, αξιοποίηση και διάθεση αποβλήτων, και κατασκευή σταθμών μεταφόρτωσης.',
-      en: 'Licensed waste collection, transport, recovery and disposal, and construction of transfer stations.',
+      el: 'Ανακαινίσεις, διαρρυθμίσεις και αποκαταστάσεις κτιρίων για ιδιωτικούς και δημόσιους πελάτες.',
+      en: 'Renovation, refurbishment and restoration of buildings for private and public clients.',
     },
     body: {
       el: `
-<p>Η EDIL HELLAS παρέχει υπηρεσίες συλλογής, μεταφοράς, αξιοποίησης και διάθεσης στερεών αποβλήτων σε ιδιωτικούς και δημόσιους φορείς, καθώς και επίβλεψη εργασιών διαχείρισης αποβλήτων. Συνεργάζεται με ελληνικές και ξένες εταιρείες για τεχνογνωσία και εξοπλισμό, και εφαρμόζει κώδικα δεοντολογίας για την εργατική νομοθεσία, τα δικαιώματα των εργαζομένων και την υγεία και ασφάλεια, με τακτικούς ελέγχους σε εργοτάξια, προμηθευτές και συνεργάτες.</p>
-<h2>Κατηγορίες αποβλήτων</h2>
+<p>Η EDIL HELLAS είναι εγγεγραμμένη στη Δ' τάξη του Μητρώου Εργοληπτικών Επιχειρήσεων (ΜΕΕΠ) και διαθέτει τον εξοπλισμό και το έμπειρο επιστημονικό και τεχνικό προσωπικό για έργα κάθε κλίμακας. Η αξιόπιστη κατασκευή, η τήρηση των συμβατικών όρων και η έγκαιρη παράδοση έχουν χαρίσει στην εταιρεία αναγνώριση σε όλη την Ελλάδα.</p>
+<h2>Υπηρεσίες</h2>
 <ul>
-  <li>Αδρανή και οικιακά απόβλητα</li>
-  <li>Ανακυκλώσιμα υλικά</li>
-  <li>Μεταχειρισμένοι συσσωρευτές και μπαταρίες</li>
-  <li>Συλλογή και μεταφορά χρησιμοποιημένων λιπαντικών ελαίων</li>
-  <li>Αποξήλωση και διαχείριση αμιάντου</li>
+  <li>Ανακαίνιση γραφείων, εμπορικών και βιομηχανικών κτιρίων</li>
+  <li>Ανακαίνιση ξενοδοχειακών μονάδων</li>
+  <li>Εσωτερικές διαρρυθμίσεις και τροποποιήσεις όψεων</li>
+  <li>Διαμόρφωση περιβάλλοντος χώρου</li>
+  <li>Ανάπλαση και αποκατάσταση διατηρητέων κτιρίων</li>
+  <li>Μελέτες κτιρίων ιδιαίτερης αρχιτεκτονικής ευαισθησίας</li>
+  <li>Μελέτες για πολεοδομικές άδειες</li>
 </ul>
-<h2>Άδειες (για όλη την Ελλάδα)</h2>
-<ul>
-  <li>Συλλογή και μεταφορά μη επικίνδυνων στερεών αποβλήτων</li>
-  <li>Διαχείριση μη επικίνδυνων στερεών αποβλήτων, με προσωρινή αποθήκευση και μεταφόρτωση ογκωδών</li>
-  <li>Συλλογή, μεταφορά και αποθήκευση μεταχειρισμένων συσσωρευτών</li>
-  <li>Συλλογή και μεταφορά χρησιμοποιημένων λιπαντικών ελαίων</li>
-</ul>
-<p>Η εταιρεία είναι μέλος των συστημάτων εναλλακτικής διαχείρισης ΣΥΔΕΣΥΣ (συσσωρευτές) και ΕΛΤΕΠΕ (λιπαντικά έλαια) και διαθέτει ιδιόκτητο αδειοδοτημένο χώρο προσωρινής αποθήκευσης και μεταφόρτωσης ογκωδών και αδρανών υλικών στη θέση Αγρόκτημα Νεοχωρούδας του Δήμου Ωραιοκάστρου.</p>
-<h2>Πιστοποιημένες δραστηριότητες</h2>
-<ul>
-  <li>Διαχείριση στερεών αποβλήτων</li>
-  <li>Καθαρισμός κοινόχρηστων χώρων και μηχανική σάρωση οδών</li>
-  <li>Πλύσιμο κάδων οικιακών απορριμμάτων</li>
-  <li>Αποχιονισμός</li>
-</ul>
-<p>Πιστοποιήσεις: ISO 9001:2015, ISO 14001 και ISO 45001:2018.</p>
-<h2>Σταθμοί Μεταφόρτωσης Απορριμμάτων (ΣΜΑ)</h2>
-<p>Η εταιρεία μελετά και κατασκευάζει σταθμούς μεταφόρτωσης σε όλη την Ελλάδα, σταθερούς ή κινητούς. Οι ΣΜΑ επιτρέπουν γρήγορη και ασφαλή εκφόρτωση των απορριμματοφόρων, άμεση συμπίεση και κλιμακούμενη χωρητικότητα, ενώ οι περιέκτες μεταφοράς 35–70 m³ μειώνουν τον αριθμό των δρομολογίων.</p>`,
+<h2>Ενδεικτικό έργο</h2>
+<p><strong>Ακίνητο «Φοίνιξ», Πυλαία Θεσσαλονίκης</strong> — Εσωτερικές διαρρυθμίσεις, τροποποιήσεις όψεων και διαμόρφωση περιβάλλοντος χώρου για την ΟΤΕ Estate Α.Ε.</p>`,
       en: `
-<p>EDIL HELLAS provides collection, transport, recovery and disposal of solid waste for private and public bodies, and supervision of waste management operations. It works with Greek and international companies for know-how and equipment, and applies a code of conduct covering labour law, workers' rights and health and safety, with regular checks at worksites and with suppliers and partners.</p>
-<h2>Waste categories</h2>
+<p>EDIL HELLAS is registered in Class 4 of the Greek Registry of Construction Companies (MEEP) and has the equipment and experienced scientific and technical staff for projects of any scale. Reliable construction, compliance with contract terms and on-time delivery have earned the company recognition across Greece.</p>
+<h2>Services</h2>
 <ul>
-  <li>Inert and household waste</li>
-  <li>Recyclable materials</li>
-  <li>Used batteries and accumulators</li>
-  <li>Collection and transport of used lubricating oils</li>
-  <li>Asbestos removal and handling</li>
+  <li>Renovation of offices, commercial and industrial buildings</li>
+  <li>Hotel renovation</li>
+  <li>Interior reconfiguration and facade alterations</li>
+  <li>Landscaping and outdoor areas</li>
+  <li>Redevelopment and restoration of listed buildings</li>
+  <li>Studies for buildings of special architectural significance</li>
+  <li>Studies for planning permits</li>
 </ul>
-<h2>Licences (nationwide)</h2>
+<h2>Selected project</h2>
+<p><strong>"Phoenix" property, Pylaia, Thessaloniki</strong> — Interior reconfiguration, facade alterations and landscaping for OTE Estate S.A.</p>`,
+    },
+  },
+  {
+    slug: 'natural-gas-networks',
+    icon: '🔥',
+    title: { el: 'Δίκτυα Φυσικού Αερίου', en: 'Natural Gas Networks' },
+    summary: {
+      el: 'Κατασκευή και επέκταση δικτύων χαμηλής και μέσης πίεσης, παροχετευτικοί αγωγοί και σημεία παροχής.',
+      en: 'Construction and extension of low- and medium-pressure networks, service lines and supply points.',
+    },
+    body: {
+      el: `
+<p>Η EDIL HELLAS ήταν από τις πρώτες εταιρείες στην Ελλάδα που υιοθέτησαν την τεχνολογία του φυσικού αερίου. Με περισσότερους από 80 μηχανικούς, τεχνικούς και εξειδικευμένους εργάτες και ιδιόκτητο εξοπλισμό, κατασκευάζει δίκτυα για εταιρείες διανομής, βιομηχανίες και δημόσιους φορείς.</p>
+<h2>Υπηρεσίες</h2>
 <ul>
-  <li>Collection and transport of non-hazardous solid waste</li>
-  <li>Management of non-hazardous solid waste, including temporary storage and transfer of bulky waste</li>
-  <li>Collection, transport and storage of used batteries and accumulators</li>
-  <li>Collection and transport of used lubricating oils</li>
+  <li>Κατασκευή δικτύων χαμηλής (4 bar) και μέσης πίεσης (19 bar)</li>
+  <li>Επεκτάσεις δικτύου πολυαιθυλενίου</li>
+  <li>Παροχετευτικοί αγωγοί, ανυψωτικές στήλες και σημεία παροχής</li>
+  <li>Εσωτερικά δίκτυα βιομηχανικών εγκαταστάσεων</li>
+  <li>Υπόγειες διατρήσεις (tunneling)</li>
 </ul>
-<p>The company is a member of the national alternative management systems SYDESYS (batteries) and ELTEPE (lubricating oils), and owns a licensed site for temporary storage and transfer of bulky and inert materials in Neochorouda, Municipality of Oraiokastro, Thessaloniki.</p>
-<h2>Certified activities</h2>
+<h2>Ενδεικτικά έργα</h2>
 <ul>
-  <li>Solid waste management</li>
-  <li>Cleaning of public spaces and mechanical road sweeping</li>
-  <li>Household waste bin washing</li>
-  <li>Snow clearing</li>
+  <li><strong>ΤΙΤΑΝ Α.Ε.</strong> — Εσωτερικό δίκτυο φυσικού αερίου στο εργοστάσιο της Ευκαρπίας Θεσσαλονίκης.</li>
+  <li><strong>ΕΠΑ Θεσσαλονίκης – ΕΠΑ Θεσσαλίας</strong> — Επεκτάσεις δικτύου, παροχετευτικοί αγωγοί και ανυψωτικές στήλες σε Θεσσαλονίκη, Τρίκαλα και Καρδίτσα.</li>
+  <li><strong>Δήμοι και ΝΠΔΔ</strong> — Κατασκευές δικτύων σε δήμους της Θεσσαλονίκης και της Θεσσαλίας.</li>
+</ul>`,
+      en: `
+<p>EDIL HELLAS was one of the first companies in Greece to adopt natural gas technology. With more than 80 engineers, technicians and skilled workers and its own equipment, it builds networks for distribution companies, industry and public bodies.</p>
+<h2>Services</h2>
+<ul>
+  <li>Construction of low-pressure (4 bar) and medium-pressure (19 bar) networks</li>
+  <li>Polyethylene network extensions</li>
+  <li>Service lines, risers and supply points</li>
+  <li>Internal networks for industrial plants</li>
+  <li>Tunneling</li>
 </ul>
-<p>Certifications: ISO 9001:2015, ISO 14001 and ISO 45001:2018.</p>
-<h2>Waste transfer stations</h2>
-<p>The company designs and builds transfer stations throughout Greece, fixed or mobile. Transfer stations allow fast and safe unloading of collection vehicles, immediate compaction and scalable capacity, while 35–70 m³ transport containers reduce the number of trips.</p>`,
+<h2>Selected projects</h2>
+<ul>
+  <li><strong>TITAN S.A.</strong> — Internal natural gas network at the Evkarpia plant, Thessaloniki.</li>
+  <li><strong>Thessaloniki and Thessaly Gas Supply Companies (EPA)</strong> — Network extensions, service lines and risers in Thessaloniki, Trikala and Karditsa.</li>
+  <li><strong>Municipalities and public bodies</strong> — Network construction for municipalities in Thessaloniki and Thessaly.</li>
+</ul>`,
+    },
+  },
+  {
+    slug: 'compressor-stations',
+    icon: '⚙️',
+    title: { el: 'Σταθμοί Συμπίεσης', en: 'Compressor Stations' },
+    summary: {
+      el: 'Κατασκευή και εγκατάσταση σταθμών συμπίεσης φυσικού αερίου και σταθμών CNG.',
+      en: 'Construction and installation of natural gas compressor stations and CNG stations.',
+    },
+    body: {
+      el: `
+<p>Η EDIL HELLAS αναλαμβάνει την κατασκευή και εγκατάσταση σταθμών συμπίεσης φυσικού αερίου και σταθμών CNG για αστική και βιομηχανική χρήση, από τα έργα πολιτικού μηχανικού έως τη θέση σε λειτουργία.</p>
+<h2>Υπηρεσίες</h2>
+<ul>
+  <li>Έργα πολιτικού μηχανικού και θεμελιώσεις εξοπλισμού</li>
+  <li>Μηχανολογικές εγκαταστάσεις και σωληνώσεις</li>
+  <li>Εγκατάσταση συμπιεστών, δεξαμενών αποθήκευσης και διανομέων</li>
+  <li>Ηλεκτρολογικές εγκαταστάσεις και αυτοματισμοί</li>
+  <li>Όργανα μέτρησης, ελέγχου και συστήματα SCADA</li>
+  <li>Συστήματα ασφαλείας και πυροπροστασίας</li>
+  <li>Δοκιμές, θέση σε λειτουργία και συντήρηση</li>
+</ul>`,
+      en: `
+<p>EDIL HELLAS builds and installs natural gas compressor stations and CNG stations for civil and industrial use, from civil works through to commissioning.</p>
+<h2>Services</h2>
+<ul>
+  <li>Civil works and equipment foundations</li>
+  <li>Mechanical installations and piping</li>
+  <li>Installation of compressors, storage vessels and dispensers</li>
+  <li>Electrical installations and automation</li>
+  <li>Instrumentation, control and SCADA systems</li>
+  <li>Safety and fire protection systems</li>
+  <li>Testing, commissioning and maintenance</li>
+</ul>`,
+    },
+  },
+  {
+    slug: 'special-services',
+    icon: '🛠️',
+    title: { el: 'Ειδικές Υπηρεσίες', en: 'Special Services' },
+    summary: {
+      el: 'Hot-tapping, ανίχνευση διαρροών, καθοδική προστασία, smart pigging και άλλες εξειδικευμένες εργασίες.',
+      en: 'Hot-tapping, leak detection, cathodic protection, smart pigging and other specialised work.',
+    },
+    body: {
+      el: `
+<p>Πέρα από την κατασκευή, η EDIL HELLAS παρέχει εξειδικευμένες υπηρεσίες που απαιτούν ειδικό εξοπλισμό και πιστοποιημένο προσωπικό.</p>
+<h2>Υπηρεσίες</h2>
+<ul>
+  <li>Hot-tapping: συνδέσεις σε αγωγούς υπό πίεση χωρίς διακοπή λειτουργίας</li>
+  <li>Επιθεώρηση δικτύων (patrolling) και ανίχνευση διαρροών</li>
+  <li>Καθοδική προστασία αγωγών</li>
+  <li>Smart pigging και αξιολόγηση κατάστασης δικτύων</li>
+  <li>Υπόγειες διατρήσεις (tunneling)</li>
+  <li>Υβριδικές μονάδες ενέργειας για συνεχή τροφοδοσία απομακρυσμένων θέσεων</li>
+  <li>Μεταφορά και ανύψωση φορτίων με γερανοφόρα οχήματα</li>
+</ul>
+<h2>Ενδεικτικό έργο</h2>
+<p><strong>Έλεγχοι διαρροών</strong> — Προγραμματισμένη ανίχνευση διαρροών σε δίκτυα χαμηλής και μέσης πίεσης από το 2008, σε Θεσσαλονίκη, Λάρισα, Βόλο, Καρδίτσα και Τρίκαλα.</p>`,
+      en: `
+<p>Beyond construction, EDIL HELLAS provides specialised services that require dedicated equipment and certified staff.</p>
+<h2>Services</h2>
+<ul>
+  <li>Hot-tapping: connections to pressurised pipelines without interrupting supply</li>
+  <li>Network patrolling and leak detection</li>
+  <li>Cathodic protection of pipelines</li>
+  <li>Smart pigging and network condition assessment</li>
+  <li>Tunneling</li>
+  <li>Hybrid energy units for continuous power at remote sites</li>
+  <li>Transport and lifting with crane vehicles</li>
+</ul>
+<h2>Selected project</h2>
+<p><strong>Leak surveys</strong> — Scheduled leak detection on low- and medium-pressure networks since 2008 in Thessaloniki, Larissa, Volos, Karditsa and Trikala.</p>`,
+    },
+  },
+  {
+    slug: 'maintenance-services',
+    icon: '🔧',
+    title: { el: 'Υπηρεσίες Συντήρησης', en: 'Maintenance Services' },
+    summary: {
+      el: 'Προληπτική και διορθωτική συντήρηση σταθμών βάσης, δικτύων φυσικού αερίου και Η/Μ εγκαταστάσεων, με 24ωρη ετοιμότητα.',
+      en: 'Preventive and corrective maintenance of base stations, gas networks and electromechanical installations, with 24-hour standby.',
+    },
+    body: {
+      el: `
+<p>Η EDIL HELLAS διατηρεί συνεργεία συντήρησης και τεχνικούς σε 24ωρη ετοιμότητα, ώστε οι εγκαταστάσεις των πελατών της να λειτουργούν χωρίς διακοπές.</p>
+<h2>Τηλεπικοινωνίες</h2>
+<ul>
+  <li>Κτιριακή και Η/Μ συντήρηση σταθμών βάσης</li>
+  <li>Κλιματιστικά, ανορθωτές, συσσωρευτές και ηλεκτροπαραγωγά ζεύγη</li>
+  <li>Υποσταθμοί Μ.Τ., γειώσεις και αντικεραυνική προστασία</li>
+  <li>Συντήρηση πύργων: έλεγχος κοχλιών, βαφές, έλεγχος γειώσεων</li>
+  <li>Λειτουργική υποστήριξη σταθμών (πρόσβαση, μεταφορά προσωπικού)</li>
+</ul>
+<h2>Φυσικό αέριο</h2>
+<ul>
+  <li>Υπηρεσία ετοιμότητας για επεμβάσεις έκτακτης ανάγκης</li>
+  <li>Συντήρηση χαλύβδινων δικτύων και δικτύων πολυαιθυλενίου</li>
+  <li>Καταμέτρηση μετρητών βιομηχανικών και οικιακών καταναλωτών</li>
+  <li>Έλεγχος και συντήρηση καυστήρων και λεβήτων</li>
+</ul>
+<h2>Ενδεικτικά έργα</h2>
+<ul>
+  <li><strong>TIM Hellas</strong> — Κτιριακή συντήρηση 400 σταθμών βάσης, Η/Μ συντήρηση και συντήρηση πύργων.</li>
+  <li><strong>ΕΥΑΘ Α.Ε.</strong> — Έλεγχος και συντήρηση καυστήρων και λεβήτων στα κτίρια της εταιρείας.</li>
+</ul>`,
+      en: `
+<p>EDIL HELLAS keeps maintenance crews and technicians on 24-hour standby, so its clients' installations keep running without interruption.</p>
+<h2>Telecommunications</h2>
+<ul>
+  <li>Building and electromechanical maintenance of base stations</li>
+  <li>Air conditioning, rectifiers, batteries and generators</li>
+  <li>MV substations, earthing and lightning protection</li>
+  <li>Tower maintenance: bolt checks, painting, earthing checks</li>
+  <li>Operational support (site access, staff transport)</li>
+</ul>
+<h2>Natural gas</h2>
+<ul>
+  <li>Standby service for emergency interventions</li>
+  <li>Maintenance of steel and polyethylene networks</li>
+  <li>Meter reading for industrial and household customers</li>
+  <li>Inspection and maintenance of burners and boilers</li>
+</ul>
+<h2>Selected projects</h2>
+<ul>
+  <li><strong>TIM Hellas</strong> — Building maintenance of 400 base stations, electromechanical and tower maintenance.</li>
+  <li><strong>EYATH S.A.</strong> — Inspection and maintenance of burners and boilers in the company's buildings.</li>
+</ul>`,
     },
   },
 ];
