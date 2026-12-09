@@ -34,6 +34,31 @@ const enUrl = new URL(`/en${pathNoLang === '/' ? '/' : pathNoLang}`, site).href;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    
+    <style is:global>
+     @keyframes page-fade {
+       from { opacity: 0; }
+       to   { opacity: 1; }
+     }
+
+     @keyframes page-drop {
+       from { opacity: 0; transform: translateY(-14px); }
+       to   { opacity: 1; transform: none; }
+     }
+
+     body {
+       animation: page-fade 0.5s ease-out;
+     }
+
+     main {
+       animation: page-drop 0.6s ease-out;
+     }
+
+     @media (prefers-reduced-motion: reduce) {
+        body, main { animation: none; }
+     }
+    </style>
+    
   </head>
   <body class="min-h-screen flex flex-col">
     <Header lang={lang} />
