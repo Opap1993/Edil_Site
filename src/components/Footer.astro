@@ -1,6 +1,7 @@
 ---
 import { t, path, type Lang } from '../i18n/ui';
 import { company, services } from '../data/site';
+import BackToTop from './BackToTop.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -92,6 +93,9 @@ const offices = [
     </div>
   </div>
 </footer>
+
+<BackToTop />
+
 <style>
   .office .icon-minus { display: none; }
   .office[open] .icon-plus { display: none; }
