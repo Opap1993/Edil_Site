@@ -4,6 +4,7 @@ import HeroSlider from '../components/HeroSlider.astro';
 import Stats from '../components/Stats.astro';
 import NewsCard from '../components/NewsCard.astro';
 import { services } from '../data/site';
+import ServiceCard from '../components/ServiceCard.astro';
 import { Image } from 'astro:assets';
 import espa1 from '../assets/espa/espa1.jpg';
 import espa2 from '../assets/espa/espa2.png';
@@ -47,13 +48,7 @@ const el = lang === 'el';
     <div class="mx-auto max-w-7xl px-5">
       <h2 class="text-3xl font-bold text-brand-900 mb-10">{t(lang, 'home.services.title')}</h2>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((s) => (
-          <a href={path(lang, `/services/${s.slug}/`)} class="group rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200 hover:-translate-y-1 hover:shadow-lg transition">
-            <span class="text-4xl" aria-hidden="true">{s.icon}</span>
-            <h3 class="mt-5 text-xl font-semibold text-brand-900 group-hover:text-brand-500">{s.title[lang]}</h3>
-            <p class="mt-2 text-slate-600">{s.summary[lang]}</p>
-          </a>
-        ))}
+        {services.map((s) => <ServiceCard lang={lang} service={s} />)}
       </div>
     </div>
   </section>

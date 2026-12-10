@@ -1,0 +1,33 @@
+---
+// Service card used on the home page and the Services page.
+// Shows the service photo if it has one (src/data/site.ts → image),
+// otherwise its icon on a coloured panel of the same size.
+import { Image } from 'astro:assets';
+import { path, type Lang } from '../i18n/ui';
+import type { services } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  service: (typeof services)[number];
+  headingTag?: 'h2' | 'h3';
+}
+const { lang, service: s, headingTag: Heading = 'h3' } = Astro.props;
+---
+<a href={path(lang, `/services/${s.slug}/`)}
+  class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 hover:-translate-y-1 hover:shadow-lg transition">
+  <div class="relative aspect-[3/2] overflow-hidden">
+    {s.image ? (
+      <Image src={s.image} alt={s.title[lang]} widths={[400, 800]}
+        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+        class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-700 to-brand-500">
+        <span class="text-5xl group-hover:scale-110 transition duration-500" aria-hidden="true">{s.icon}</span>
+      </div>
+    )}
+  </div>
+  <div class="flex-1 p-6">
+    <Heading class="text-xl font-semibold text-brand-900 group-hover:text-brand-500">{s.title[lang]}</Heading>
+    <p class="mt-2 text-slate-600">{s.summary[lang]}</p>
+  </div>
+</a>

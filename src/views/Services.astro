@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { services } from '../data/site';
+import ServiceCard from '../components/ServiceCard.astro';
 import { t, path, type Lang } from '../i18n/ui';
 import headerImg from '../assets/headers/services.png';
 
@@ -12,13 +13,7 @@ const { lang } = Astro.props;
   <PageHeader title={t(lang, 'nav.services')} subtitle={t(lang, 'site.tagline')} image={headerImg} />
   <section class="py-16">
     <div class="mx-auto max-w-7xl px-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {services.map((s) => (
-        <a href={path(lang, `/services/${s.slug}/`)} class="group rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200 hover:shadow-lg transition">
-          <span class="text-4xl" aria-hidden="true">{s.icon}</span>
-          <h2 class="mt-5 text-xl font-semibold text-brand-900 group-hover:text-brand-500">{s.title[lang]}</h2>
-          <p class="mt-2 text-slate-600">{s.summary[lang]}</p>
-        </a>
-      ))}
+      {services.map((s) => <ServiceCard lang={lang} service={s} headingTag="h2" />)}
     </div>
   </section>
 </Base>

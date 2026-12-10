@@ -3,6 +3,9 @@ import type { Lang } from '../i18n/ui';
 import hero1 from '../assets/site/hero-1.jpg';
 import hero2 from '../assets/site/hero-2.jpg';
 import hero3 from '../assets/site/hero-3.jpg';
+// Service photos (cards + service page header). Add more here as they arrive.
+import imgDataCenters from '../assets/services/data-centers.jpg';
+import imgBuildingRenovation from '../assets/services/building-renovation.jpg';
 
 // ---- Company details (footer, contact page) ------------------------------
 export const company = {
@@ -174,6 +177,7 @@ export const services: {
   {
     slug: 'data-centers',
     icon: '🖥️',
+    image: imgDataCenters,
     title: { el: 'Κέντρα Δεδομένων', en: 'Data Centers' },
     summary: {
       el: 'Προετοιμασία χώρων, ηλεκτρομηχανολογικές υποδομές και εγκατάσταση εξοπλισμού για κέντρα δεδομένων και κέντρα μεταγωγής.',
@@ -211,6 +215,7 @@ export const services: {
   {
     slug: 'building-renovation',
     icon: '🏗️',
+    image: imgBuildingRenovation,
     title: { el: 'Ανακαινίσεις Κτιρίων', en: 'Building Renovation' },
     summary: {
       el: 'Ανακαινίσεις, διαρρυθμίσεις και αποκαταστάσεις κτιρίων για ιδιωτικούς και δημόσιους πελάτες.',
