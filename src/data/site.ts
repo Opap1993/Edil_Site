@@ -6,6 +6,12 @@ import hero3 from '../assets/site/hero-3.jpg';
 // Service photos (cards + service page header). Add more here as they arrive.
 import imgDataCenters from '../assets/services/data-centers.jpg';
 import imgBuildingRenovation from '../assets/services/building-renovation.jpg';
+import imgFiber from '../assets/services/fiber-optics.jpg';
+import imgSpecialServices from '../assets/services/special-services.png';
+import imgMaintenance from '../assets/services/maintenance-services.png';
+import imgNaturalGas from '../assets/services/natural-gas.png';
+import imgCompressorStations from '../assets/services/compressor-stations.png';
+import imgMobileSites from '../assets/services/mobile-sites.png';
 
 // ---- Company details (footer, contact page) ------------------------------
 export const company = {
@@ -89,6 +95,7 @@ export const services: {
   {
     slug: 'fiber-optic-networks',
     icon: '🔆',
+    image: imgFiber,
     title: { el: 'Δίκτυα Οπτικών Ινών', en: 'Fiber Optic Networks' },
     summary: {
       el: 'Μελέτη, αδειοδότηση, κατασκευή και σύνδεση δικτύων οπτικών ινών, από τον κορμό έως τον τελικό χρήστη.',
@@ -126,6 +133,7 @@ export const services: {
   {
     slug: 'mobile-sites',
     icon: '📡',
+    image: imgMobileSites,
     title: { el: 'Κατασκευή Σταθμών Κινητής Τηλεφωνίας', en: 'Mobile Sites Construction' },
     summary: {
       el: 'Εξεύρεση θέσεων, αδειοδότηση, κατασκευή και θέση σε λειτουργία σταθμών βάσης σε όλη την Ελλάδα.',
@@ -255,6 +263,7 @@ export const services: {
   {
     slug: 'natural-gas-networks',
     icon: '🔥',
+    image: imgNaturalGas,
     title: { el: 'Δίκτυα Φυσικού Αερίου', en: 'Natural Gas Networks' },
     summary: {
       el: 'Κατασκευή και επέκταση δικτύων χαμηλής και μέσης πίεσης, παροχετευτικοί αγωγοί και σημεία παροχής.',
@@ -298,6 +307,7 @@ export const services: {
   {
     slug: 'compressor-stations',
     icon: '⚙️',
+    image: imgCompressorStations,
     title: { el: 'Σταθμοί Συμπίεσης', en: 'Compressor Stations' },
     summary: {
       el: 'Κατασκευή και εγκατάσταση σταθμών συμπίεσης φυσικού αερίου και σταθμών CNG.',
@@ -333,6 +343,7 @@ export const services: {
   {
     slug: 'special-services',
     icon: '🛠️',
+    image: imgSpecialServices,
     title: { el: 'Ειδικές Υπηρεσίες', en: 'Special Services' },
     summary: {
       el: 'Hot-tapping, ανίχνευση διαρροών, καθοδική προστασία, smart pigging και άλλες εξειδικευμένες εργασίες.',
@@ -372,6 +383,7 @@ export const services: {
   {
     slug: 'maintenance-services',
     icon: '🔧',
+    image: imgMaintenance,
     title: { el: 'Υπηρεσίες Συντήρησης', en: 'Maintenance Services' },
     summary: {
       el: 'Προληπτική και διορθωτική συντήρηση σταθμών βάσης, δικτύων φυσικού αερίου και Η/Μ εγκαταστάσεων, με 24ωρη ετοιμότητα.',
