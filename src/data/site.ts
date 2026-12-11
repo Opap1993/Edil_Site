@@ -20,6 +20,7 @@ export const company = {
   phone: '2311 990500-1',
   phoneHref: 'tel:+302311990500',
   email: 'info@edil.gr',
+  linkedin: 'https://gr.linkedin.com/company/edil-hellas-sa',
   vat: 'ΑΦΜ 000000000',      // TODO
   gemi: 'ΓΕΜΗ 000000000000', // TODO
   hours: {
