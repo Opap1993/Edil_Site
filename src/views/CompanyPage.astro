@@ -12,7 +12,7 @@ const { lang, slug } = Astro.props;
 const page = companyPages.find((p) => p.slug === slug)!;
 ---
 <Base lang={lang} title={page.title[lang]} description={page.summary[lang]}>
-  <PageHeader title={page.title[lang]} subtitle={page.summary[lang]} image={headerImg} />
+  <PageHeader title={page.title[lang]} subtitle={page.summary[lang]} image={page.image ?? headerImg} />
   <section class="py-16">
     <div class="mx-auto max-w-7xl px-5 grid gap-12 lg:grid-cols-[1fr_300px]">
       <div class="prose-article text-lg">
