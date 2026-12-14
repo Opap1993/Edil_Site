@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import headerImg from '../../../assets/headers/company.jpg';
+import { companyPages } from '../../../data/company';
+import { t, path } from '../../../i18n/ui';
+
+const lang = 'en';
+const el = lang === 'el';
+---
+<Base lang={lang} title={t(lang, 'nav.company')}>
+  <PageHeader title={t(lang, 'nav.company')} subtitle={el ? 'Τεχνικά έργα και υπηρεσίες από το 1985' : 'Technical projects and services since 1985'} image={headerImg} />
+
+  <section class="py-16">
+    <div class="prose-article mx-auto max-w-3xl px-5 text-lg">
+  <p>The EDIL HELLAS ATEBE group of companies was founded in 1985 and is based in Thessaloniki. It operates in technical projects and services and holds a significant position in the Greek market. EDIL HELLAS's clients include large private companies, technology businesses and public-interest organisations such as utilities and local authorities.</p>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-16">
+    <div class="mx-auto max-w-7xl px-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {companyPages.map((p) => (
+        <a href={path(lang, `/company/${p.slug}/`)} class="group flex flex-col rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200 hover:-translate-y-1 hover:shadow-lg transition">
+          <h2 class="text-xl font-semibold text-brand-900 group-hover:text-brand-500">{p.title[lang]}</h2>
+          <p class="mt-2 flex-1 text-slate-600">{p.summary[lang]}</p>
+          <span class="mt-4 font-semibold text-brand-500">{t(lang, 'cta.more')} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="prose-article mx-auto max-w-3xl px-5 text-lg">
+      <h2>{el ? 'Μας εμπιστεύτηκαν' : 'Trusted by'}</h2>
+  <p>Our clients include OTE, Vodafone, Wind, CYTA, Ericsson, Alcatel, DEPA, the Thessaloniki, Thessaly and Attica Gas Supply Companies (EPA), EYATH, EYDAP, TRAM, Info-Quest, Kleemann, Eurobank, Interamerican, Kathimerini, and the Municipalities of Thessaloniki, Pylaia-Chortiatis and Thermaikos.</p>
+    </div>
+  </section>
+</Base>

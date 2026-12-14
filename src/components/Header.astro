@@ -3,6 +3,7 @@ import { t, path, switchPath, languages, type Lang } from '../i18n/ui';
 import { services } from '../data/site';
 import { Image } from 'astro:assets';
 import logo from '../assets/site/logo.png';
+import { companyPages } from '../data/company';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,7 +11,11 @@ const other: Lang = lang === 'el' ? 'en' : 'el';
 const current = Astro.url.pathname;
 
 const nav = [
-  { label: t(lang, 'nav.company'), href: path(lang, '/company/') },
+  {
+    label: t(lang, 'nav.company'),
+    href: path(lang, '/company/'),
+    children: companyPages.map((p) => ({ label: p.title[lang], href: path(lang, `/company/${p.slug}/`) })),
+  },
   {
     label: t(lang, 'nav.services'),
     href: path(lang, '/services/'),

@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import headerImg from '../../assets/headers/company.jpg';
+import { companyPages } from '../../data/company';
+import { t, path } from '../../i18n/ui';
+
+const lang = 'el';
+const el = lang === 'el';
+---
+<Base lang={lang} title={t(lang, 'nav.company')}>
+  <PageHeader title={t(lang, 'nav.company')} subtitle={el ? 'Τεχνικά έργα και υπηρεσίες από το 1985' : 'Technical projects and services since 1985'} image={headerImg} />
+
+  <section class="py-16">
+    <div class="prose-article mx-auto max-w-3xl px-5 text-lg">
+  <p>Ο όμιλος εταιρειών EDIL HELLAS ΑΤΕΒΕ ιδρύθηκε το 1985 και έχει έδρα τη Θεσσαλονίκη. Δραστηριοποιείται στους τομείς των τεχνικών έργων και υπηρεσιών και κατέχει σημαντική θέση στην ελληνική αγορά. Η λίστα πελατών της EDIL HELLAS περιλαμβάνει μεγάλες ιδιωτικές εταιρείες, επιχειρήσεις του χώρου της τεχνολογίας και οργανισμούς δημοσίου συμφέροντος, όπως επιχειρήσεις κοινής ωφέλειας και φορείς της τοπικής αυτοδιοίκησης.</p>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-16">
+    <div class="mx-auto max-w-7xl px-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {companyPages.map((p) => (
+        <a href={path(lang, `/company/${p.slug}/`)} class="group flex flex-col rounded-xl bg-white p-8 shadow-sm ring-1 ring-slate-200 hover:-translate-y-1 hover:shadow-lg transition">
+          <h2 class="text-xl font-semibold text-brand-900 group-hover:text-brand-500">{p.title[lang]}</h2>
+          <p class="mt-2 flex-1 text-slate-600">{p.summary[lang]}</p>
+          <span class="mt-4 font-semibold text-brand-500">{t(lang, 'cta.more')} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="prose-article mx-auto max-w-3xl px-5 text-lg">
+      <h2>{el ? 'Μας εμπιστεύτηκαν' : 'Trusted by'}</h2>
+  <p>Ενδεικτικά, έχουμε συνεργαστεί με: ΟΤΕ, Vodafone, Wind, CYTA, Ericsson, Alcatel, ΔΕΠΑ, ΕΠΑ Θεσσαλονίκης, ΕΠΑ Θεσσαλίας, ΕΠΑ Αττικής, ΕΥΑΘ, ΕΥΔΑΠ, ΤΡΑΜ, Info-Quest, Kleemann, Eurobank, Interamerican, Καθημερινή, καθώς και τους Δήμους Θεσσαλονίκης, Πυλαίας-Χορτιάτη και Θερμαϊκού.</p>
+    </div>
+  </section>
+</Base>
